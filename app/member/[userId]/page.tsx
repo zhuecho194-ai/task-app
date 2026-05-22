@@ -38,7 +38,7 @@ export default function MemberPage({ params }: MemberPageProps) {
       setError(userResult.error?.message ?? tasksResult.error?.message ?? "加载失败");
     } else {
       setUser(userResult.data);
-      setRows((tasksResult.data ?? []) as MemberTaskRow[]);
+      setRows((tasksResult.data ?? []) as unknown as MemberTaskRow[]);
     }
     setLoading(false);
   }
@@ -49,8 +49,10 @@ export default function MemberPage({ params }: MemberPageProps) {
 
   const sortedRows = useMemo(() => {
     return [...rows].sort((a, b) => {
-      const aDate = a.tasks?.due_date ?? "9999-12-31";
-      const bDate = b.tasks?.due_date ?? "9999-12-31";
+      const aTask = getTask(a);
+      const bTask = getTask(b);
+      const aDate = aTask?.due_date ?? "9999-12-31";
+      const bDate = bTask?.due_date ?? "9999-12-31";
       return aDate.localeCompare(bDate);
     });
   }, [rows]);

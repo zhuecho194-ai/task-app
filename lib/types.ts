@@ -28,7 +28,7 @@ export type MemberTaskRow = Pick<
   TaskAssignee,
   "id" | "status" | "completed_at"
 > & {
-  tasks: Task | null;
+  tasks: Task | Task[] | null;
 };
 
 export type AdminTaskRow = Task & {
