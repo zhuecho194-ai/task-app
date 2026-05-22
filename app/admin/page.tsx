@@ -229,14 +229,18 @@ export default function AdminPage() {
                             className="flex flex-col gap-2 rounded-md bg-slate-50 p-3 sm:flex-row sm:items-center sm:justify-between"
                           >
                             <div className="flex items-center gap-2">
-                              {assignee.users && (
-                                <>
-                                  <Avatar user={assignee.users} size="sm" />
-                                  <span className="font-medium">
-                                    {assignee.users.name}
-                                  </span>
-                                </>
-                              )}
+                              {(() => {
+                                const user = Array.isArray(assignee.users)
+                                  ? assignee.users[0]
+                                  : assignee.users;
+
+                                return user ? (
+                                  <>
+                                    <Avatar user={user} size="sm" />
+                                    <span className="font-medium">{user.name}</span>
+                                  </>
+                                ) : null;
+                              })()}
                             </div>
                             <div className="flex flex-wrap items-center gap-3">
                               <TaskStatusPill status={assignee.status} />
