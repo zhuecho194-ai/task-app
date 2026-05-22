@@ -34,7 +34,7 @@ export type MemberTaskRow = Pick<
 export type AdminTaskRow = Task & {
   task_assignees: Array<
     Pick<TaskAssignee, "id" | "status" | "completed_at"> & {
-      users: User | null;
+      users: User | User[] | null;
     }
   >;
 };
